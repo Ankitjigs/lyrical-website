@@ -1,0 +1,42 @@
+---
+layout: ../layouts/Layout.astro
+title: Privacy and permissions — Lyrical
+---
+
+# Privacy & permissions
+
+## This website
+
+You can try the [demo](../) without signing in. The images and fonts come from this site. The demo runs in your browser and keeps your choices in memory while the page is open. Artwork you select is processed locally and stays on your device. Downloading a theme creates a JSON file on your device.
+
+This site includes no advertising or analytics scripts. Like other websites, its hosting provider receives requests that can include your IP address and browser information. Following an external link opens another service with its own privacy practices.
+
+## The browser extension
+
+The extension is a personal project in development. The GitHub links below require access to the private repository.
+
+Lyrical runs on YouTube. It uses the current video and song information to find lyrics and synchronize them with playback.
+
+- **Lyrics and captions.** Providers can receive the video ID, artist, title, album, track duration or recording ID. Captions come from YouTube. Adjust the provider list in Sources.
+- **Timing.** Lyrical can use the video ID to look up non-music segments through SponsorBlock.
+- **Languages.** Translation and romanization can send lyrics, language settings and a video ID to Unison. Local engines fill gaps in pronunciation, and Google Translate can process remaining lines. Japanese support downloads a verified dictionary from jsDelivr on demand. The dictionary request contains no lyrics.
+- **Audio.** Vocal reduction processes audio in your browser. The filter doesn’t upload it.
+- **Fonts and search.** The extension can load Google Fonts. Search on Genius opens a DuckDuckGo search for the artist and song.
+
+## What the permissions do
+
+Active tab and scripting let Lyrical work with the player and show its panel. Host permissions let it read the YouTube page and contact supported services. Storage keeps preferences in browser sync storage and lyrics in local storage. Your browser may sync preferences across devices if you enable that feature.
+
+To inspect or remove cached lyrics, open **General → Open cache editor** in the extension. To stop Lyrical running, disable or remove it in your browser’s extensions page.
+
+Review the [full permissions list](https://github.com/Ankitjigs/Lyrical/blob/main/manifest.json) or [ask a question](https://github.com/Ankitjigs/Lyrical/issues). Avoid posting private listening history or credentials in a public issue.
+
+## Credits
+
+Lyrical is an independent project licensed under [GPL-3.0](https://github.com/Ankitjigs/Lyrical/blob/main/LICENSE). It has no affiliation with YouTube or Google. Provider names, lyrics, artwork and trademarks belong to their respective owners.
+
+See the [extension acknowledgements](https://github.com/Ankitjigs/Lyrical#credits) and [third-party notices](https://github.com/Ankitjigs/Lyrical/blob/main/THIRD_PARTY_NOTICES.md). The website uses [Inter](../inter-license.txt), [Plus Jakarta Sans](../jakarta-license.txt), [Instrument Serif](../serif-license.txt), [Lucide](https://lucide.dev/license) and [shadcn/ui](../shadcn-license.txt).
+
+The [GitHub mark](../octicons-license.txt) comes from Primer Octicons. The guide lyrics and artwork were made for this preview.
+
+[Back to Lyrical](../)

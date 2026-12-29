@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.originals/
+.qa/
+.env*
+*.log
+.DS_Store
+
+public/downloads/
+*.zip
+*.xpi
+*.crx
+*.tar.gz

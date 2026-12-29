@@ -1,0 +1,48 @@
+/* Shared with the Lyrical extension. */
+@keyframes at-sine-float {
+  0% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.015);
+  }
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes at-transient-glow {
+  0% {
+    filter: drop-shadow(0 0 0px var(--lyrical-text-primary, #ffffff));
+  }
+  50% {
+    filter: drop-shadow(0 0 8px var(--lyrical-text-primary, #ffffff));
+  }
+  100% {
+    filter: drop-shadow(0 0 0px transparent);
+  }
+}
+
+@keyframes lyrical-karaoke-sine-float {
+  0% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.025);
+  }
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes lyrical-karaoke-glow {
+  0% {
+    filter: drop-shadow(0 0 0px var(--lyrical-accent, #38bdf8));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px var(--lyrical-accent, #38bdf8));
+  }
+  100% {
+    filter: drop-shadow(0 0 0px transparent);
+  }
+}

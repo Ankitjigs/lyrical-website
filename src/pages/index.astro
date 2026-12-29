@@ -1,0 +1,47 @@
+---
+import Layout from "@/layouts/Layout.astro"
+import Experience from "@/components/Experience"
+import ProductTour from "@/components/ProductTour"
+import { Plus, ArrowUpRight, Database, Timer, SlidersHorizontal, Languages, FileDown, Type } from "lucide-react"
+import {github, base} from "@/lib/config"
+
+const features = [
+  [Database,"More lyric sources","Switch between Unison, LRCLIB, lrcmux, YouTube captions and more without leaving the video."],
+  [Timer,"Automatic timing","Spoken intro before the music? Lyrical can use captions and SponsorBlock to find the first line."],
+  [SlidersHorizontal,"Fine adjustments","Nudge the timing for a recording and keep your correction for the next play."],
+  [Languages,"Pronunciation guides","Read Japanese, Korean, Mandarin, Cantonese and more in Latin letters."],
+  [FileDown,"Save your lyrics","Replay cached lyrics or export a track with its timing as a TTML file."],
+  [Type,"Your reading style","Adjust the type, size and spacing. Reduce motion when you prefer a quieter view."],
+] as const
+const questions = [
+  ["Can I install Lyrical?", "Lyrical is a personal project in development. You can try the silent demo and browse the screenshots here. The extension and its GitHub repository are private."],
+  ["Does it work on every YouTube video?", "Lyrical looks for a matching recording across several providers and available caption tracks. Some songs only have plain lyrics, and some have no match. If you see a different version, use the source picker to try another."],
+  ["How do I turn on translations?", "Open the Lyrical extension, go to Language and choose a translation language. Turn on Translation to see the meaning, Romanization for pronunciation, or both to see all three lines."],
+  ["Why are my lyrics out of sync?", "Live recordings, remixes and spoken intros can differ from the studio track. Choose another source or adjust the timing in the panel. YouTube captions follow the video’s own timing."],
+  ["Can I use my own theme?", "Yes. Try a preset or adjust the colors in the theme playground. You can save a palette as a JSON file for later."],
+  ["What happens to my data?", "Preferences use browser sync storage and cached lyrics stay on your device. Finding lyrics and translating lines can send track information and text to third-party services."],
+]
+---
+<Layout>
+  <Experience client:load />
+  <ProductTour client:visible />
+  <section class="wrap section" id="features">
+    <div class="section-title"><span class="eyebrow">Features</span><h2>For the way you <em>listen.</em></h2></div>
+    <div class="features">
+      {features.map(([Icon,name,copy]) => <div><Icon size={26} strokeWidth={1.6}/><h3>{name}</h3><p>{copy}</p></div>)}
+    </div>
+  </section>
+  <section id="install" class="section">
+    <div class="wrap">
+      <div class="section-title"><span class="eyebrow">Personal project</span><h2>Coming <em>soon.</em></h2></div>
+      <p>Lyrical is still in development. Explore the demo and the 37 screenshots while the extension is private.</p>
+      <a class="button primary" href="#tour">Explore the tour <ArrowUpRight size={17}/></a>
+    </div>
+  </section>
+  <section id="faq" class="wrap section faq">
+    <div><span class="eyebrow">FAQ</span><h2>Questions?</h2><a href={github+"/issues"}>GitHub issues (private) <ArrowUpRight size={16}/></a></div>
+    <div>{questions.map(([q,a],i)=>
+      <details><summary>{q}<Plus size={20}/></summary><p>{a} {i===questions.length-1 && <a href={base + "privacy/"}>Read about privacy and permissions.</a>}</p></details>
+    )}</div>
+  </section>
+</Layout>
