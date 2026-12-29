@@ -1,12 +1,5 @@
 @import "./lyric-keyframes.css";
 
-@font-face {
-  font-family: PanelInter;
-  src: url(/inter.woff2) format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
 /* The website controls sit outside the extension surface. */
 .player {
   width: 100%;
@@ -116,7 +109,7 @@
   --panel-bg: linear-gradient(135deg, var(--start), var(--end));
   width: 100%;
   color: #fff;
-  font-family: PanelInter, sans-serif;
+  font-family: Inter, sans-serif;
   font-weight: 500;
   border: 1px solid var(--edge);
   border-radius: 24px;
@@ -910,7 +903,7 @@
   border-radius: 14px;
   box-shadow: 0 10px 30px #07021170;
   font:
-    600 12px/1.4 PanelInter,
+    600 12px/1.4 Inter,
     sans-serif;
   min-width: 212px;
 }

@@ -28,7 +28,7 @@ The demo uses *Afterglow*, a fictional track with original sample lyrics. It run
 **Classic** keeps the controls visible. **Immersive** reveals them when you hover over the track header or focus it with the keyboard. Try either layout in the sidebar or floating over the video.
 
 - **Replay a line.** Press play in the [silent demo](https://ankitjigs.github.io/lyrical-website/), then click a lyric to jump to that moment. Switch between word and line timing to see how the highlight changes.
-- **Read along in another language.** Turn on Romanization and Translation together to see the Japanese original, its pronunciation in Latin letters and the English meaning.
+- **Read along in another language.** The demo starts with English lyrics. Turn on Romanization and Translation together to see the Japanese original, its pronunciation in Latin letters and the English meaning.
 - **Try karaoke.** In the [showcase](https://ankitjigs.github.io/lyrical-website/#showcase), compare the Classic, Subtitle card and Glass card overlays. Adjust the size, position and motion of the words.
 - **Make a palette.** Pick a preset or choose artwork from your device. The [theme playground](https://ankitjigs.github.io/lyrical-website/#themes) samples colors locally and lets you save a JSON theme.
 
@@ -67,6 +67,6 @@ GitHub Actions checks pull requests and deploys successful builds of `main` to G
 
 ## License and credits
 
-Copyright © 2026 Lyrical contributors. The website code is available under the [GNU General Public License, version 3 only](LICENSE), without warranty to the extent permitted by law. See the [dependency notices](public/third-party-notices.txt) and the licenses for [Inter](public/inter-license.txt), [Plus Jakarta Sans](public/jakarta-license.txt), [Instrument Serif](public/serif-license.txt), [shadcn/ui](public/shadcn-license.txt) and [Octicons](public/octicons-license.txt).
+Copyright © 2026 Lyrical contributors. The website code is available under the [GNU General Public License, version 3 only](LICENSE), without warranty to the extent permitted by law. See the [dependency notices](public/third-party-notices.txt) and the licenses for [Inter](public/inter-license.txt), [Plus Jakarta Sans](public/jakarta-license.txt), [shadcn/ui](public/shadcn-license.txt) and [Octicons](public/octicons-license.txt).
 
 Lyrical is independent of YouTube, Google and the lyrics services shown in the preview. Their names and marks identify the services depicted and do not imply sponsorship or endorsement. The code license does not grant permission to use third-party trademarks, access a service or redistribute someone else’s lyrics, captions or artwork.

@@ -1,15 +1,9 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: Jakarta;
-  src: url(/jakarta.woff2) format("woff2");
-  font-weight: 400 800;
-  font-display: swap;
-}
-@font-face {
-  font-family: Instrument;
-  src: url(/serif.woff2) format("woff2");
-  font-style: italic;
+  font-family: Inter;
+  src: url(/inter.woff2) format("woff2");
+  font-weight: 100 900;
   font-display: swap;
 }
 @theme inline {
@@ -21,7 +15,7 @@
   --color-primary-foreground: #08080c;
 }
 :root {
-  font-family: Jakarta, sans-serif;
+  font-family: Inter, sans-serif;
   color: #faf9ff;
   background: #08080e;
   color-scheme: dark;
@@ -29,7 +23,6 @@
   --rule: #ffffff20;
   --violet: #ceb5ff;
   --page: #08080e;
-  --grad: linear-gradient(107deg, #c0a0ff 6%, #e9b1ff 48%, #ff98bb 93%);
 }
 html {
   scroll-behavior: smooth;
@@ -182,10 +175,10 @@ header.open #menu svg:first-child {
   color: #111118;
 }
 .primary {
-  background: linear-gradient(109deg, #bb96ff, #edb6fb 55%, #ffadc5);
+  background: #ffb398;
   color: #170c23;
   box-shadow:
-    0 0 34px #da87ff30,
+    0 0 34px #fc926c19,
     inset 0 1px #ffffff80;
 }
 .primary:hover {
@@ -244,16 +237,10 @@ h3 {
   letter-spacing: -0.035em;
   font-weight: 650;
 }
-em {
-  font:
-    italic 400 1.12em/0.99 Instrument,
-    serif;
-  letter-spacing: -0.022em;
-  word-spacing: 0.01em;
-  background: var(--grad);
-  background-clip: text;
-  color: transparent;
-  padding-right: 0.08em;
+h1 em,
+h2 em {
+  font-style: normal;
+  color: #ffb998;
 }
 p {
   color: var(--dim);
@@ -305,9 +292,17 @@ p {
     linear-gradient(115deg, #101025, #191222 75%, #101020);
   border-block: 1px solid #ffffff0d;
 }
-#install { text-align: center; }
-#install .section-title { margin-bottom: 18px; }
-#install p { max-width: 490px; margin: 0 auto 27px; text-wrap: balance; }
+#install {
+  text-align: center;
+}
+#install .section-title {
+  margin-bottom: 18px;
+}
+#install p {
+  max-width: 490px;
+  margin: 0 auto 27px;
+  text-wrap: balance;
+}
 .choices {
   display: inline-flex;
   flex-wrap: wrap;

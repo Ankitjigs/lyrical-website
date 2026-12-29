@@ -340,33 +340,51 @@ function Swatches({
   );
 }
 
-function LanguageDemo() {
-  const [selected, select] = useState("Hindi");
+function LanguageDemo({ art }: { art: string }) {
+  const [selected, select] = useState("English");
   const [, tag, line, reading] = languages.find(([name]) => selected === name)!;
   return (
-    <div className="feature-row language">
+    <div className="feature-row language" id="languages">
       <div className="language-card">
-        <div className="small-label">
-          <Languages size={18} /> {selected}
+        <div className="language-track">
+          <img src={art} width="46" height="46" alt="" />
+          <div>
+            <b>Afterglow</b>
+            <span>Lyrical Originals</span>
+          </div>
+          <Languages size={17} /> {selected}
         </div>
         <motion.div
+          className="language-example"
+          aria-live="polite"
+          aria-atomic="true"
           key={tag}
           initial={{ opacity: 0, y: 7 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <strong lang={tag}>{line}</strong>
-          {reading && <span>{reading}</span>}
-          <p>{tag === "en" ? "चाँद हमें घर की राह दिखाए" : languages[3][2]}</p>
+          {tag === "en" ? (
+            <>
+              <p>{lyrics[3]}</p>
+              <strong>{line}</strong>
+              <p>{lyrics[5]}</p>
+            </>
+          ) : (
+            <>
+              <strong lang={tag}>{line}</strong>
+              <span lang={tag + "-Latn"}>{reading}</span>
+              <p className="meaning">{lyrics[4]}</p>
+            </>
+          )}
         </motion.div>
       </div>
       <div className="copy-block">
         <span className="eyebrow">Translation & romanization</span>
         <h2>
-          Sing in any <em>language.</em>
+          Read every <em>line.</em>
         </h2>
         <p>
-          Keep the original words, their pronunciation and the meaning together.
-          Try the same line in four languages.
+          Choose a language to see the same line with its pronunciation in Latin
+          letters and its English meaning.
         </p>
         <Choices
           items={languages.map((l) => l[0])}
@@ -799,12 +817,12 @@ function Playground({
 
 export default function Experience() {
   const [theme, choose] = useState(themes[0]);
-  const [art, setArt] = useState(base + "cover.webp");
+  const [art, setArt] = useState(base + "afterglow.svg");
   const [options, set] = useState<PanelOptions>({
     gentle: true,
     backdrop: "Artwork waves",
     wave: "Gentle",
-    translate: true,
+    translate: false,
     romanize: false,
     word: true,
     trims: { Word: 0, Line: 0 },
@@ -831,7 +849,25 @@ export default function Experience() {
         }
       >
         <section className="hero">
-          <div className="sky" />
+          <div className="vinyl" aria-hidden="true">
+            <div className="record-label">
+              <svg viewBox="0 0 200 200">
+                <defs>
+                  <path
+                    id="label-ring"
+                    d="M100 100m-82 0a82 82 0 1 1 164 0a82 82 0 1 1 -164 0"
+                  />
+                </defs>
+                <text>
+                  <textPath href="#label-ring" textLength="510">
+                    LYRICAL ORIGINALS • AFTERGLOW • SIDE A • 33 ⅓ RPM •{" "}
+                  </textPath>
+                </text>
+              </svg>
+              <b>Afterglow</b>
+              <span>LYR — 001</span>
+            </div>
+          </div>
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <div className="badge">
@@ -849,11 +885,11 @@ export default function Experience() {
               <h1>
                 Every word.
                 <br />
-                <em>In perfect sync.</em>
+                <em>In sync.</em>
               </h1>
               <p>
-                Follow synced lyrics beside your YouTube video, read a
-                translation or sing along in karaoke mode.
+                Read lyrics beside your YouTube video, click a line to replay it
+                or sing along in karaoke mode.
               </p>
               <div className="actions">
                 <a className="button primary" href="#tour">
@@ -884,7 +920,7 @@ export default function Experience() {
         </section>
         <section className="wrap section showcase" id="showcase">
           <Stage art={art} track={track} options={options} update={update} />
-          <LanguageDemo />
+          <LanguageDemo art={art} />
         </section>
         <Playground
           track={track}

@@ -60,15 +60,10 @@ export function lyricPosition(time: number, offset: number) {
   return { index, phase: position - index };
 }
 export const languages = [
-  ["Hindi", "hi", "चाँद हमें घर की राह दिखाए", "Chaand hamein ghar ki raah dikhaae"],
-  ["Japanese", "ja", "月が帰り道を照らす", "Tsuki ga kaerimichi o terasu"],
-  [
-    "Korean",
-    "ko",
-    "달빛이 집으로 가는 길을 비춰",
-    "Dalbichi jibeuro ganeun gireul bichwo",
-  ],
-  ["English", "en", "Let the moon lead us home", ""],
+  ["English", "en", lyrics[4], ""],
+  ["Japanese", "ja", translated[4], readings[4]],
+  ["Korean", "ko", "우린 노을을 따라가", "Urin noeureul ttaraga"],
+  ["Hindi", "hi", "हम ढलती रोशनी के पीछे हैं", "Hum dhalti roshni ke peechhe hain"],
 ];
 export const lineTime = 3;
 export const duration = lyrics.length * lineTime;

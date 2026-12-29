@@ -25,6 +25,20 @@ test("demo stays silent and guide lines have matching translations", () => {
   assert.equal(readings.length, lyrics.length);
   assert.equal(languages.length, 4);
 });
+test("the preview opens in English and uses the site's Inter font", () => {
+  const html = readFileSync("dist/index.html", "utf8");
+  assert.equal(languages[0][0], "English");
+  assert.equal(languages[0][2], lyrics[4]);
+  assert.match(html, /inter\.woff2/);
+  assert.doesNotMatch(
+    html,
+    /[\p{Script=Devanagari}\p{Script=Hiragana}\p{Script=Han}\p{Script=Hangul}]/u,
+  );
+  assert.doesNotMatch(
+    html,
+    /sky\.webp|cover\.webp|jakarta\.woff2|serif\.woff2/,
+  );
+});
 test("the product tour ships all panel sizes, popup tabs and their dialogs", () => {
   const screens = Object.values(tour).flat();
   const ids = new Set(screens.map(([id]) => id));
@@ -96,7 +110,10 @@ test("panel progress is display-only like the extension", () => {
 test("the preview ships no extension or source packages", () => {
   for (const folder of ["public", "dist"]) {
     for (const file of readdirSync(folder, { recursive: true })) {
-      assert.doesNotMatch(file, /^downloads\b|\.(zip|tar|tgz|gz|xpi|crx|env)$/i);
+      assert.doesNotMatch(
+        file,
+        /^downloads\b|\.(zip|tar|tgz|gz|xpi|crx|env)$/i,
+      );
     }
   }
   const home = readFileSync("dist/index.html", "utf8");
@@ -115,7 +132,9 @@ test("all internal navigation and media links resolve in the static build", () =
       const [url, id] = link.split("#");
       if (url) assert.ok(url.startsWith(base), path + " -> " + url);
       const target = url
-        ? "dist/" + url.slice(base.length) + (url.endsWith("/") ? "index.html" : "")
+        ? "dist/" +
+          url.slice(base.length) +
+          (url.endsWith("/") ? "index.html" : "")
         : "dist/" + path;
       assert.ok(existsSync(target), path + " -> " + target);
       if (id)

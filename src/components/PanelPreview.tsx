@@ -423,7 +423,7 @@ export function PanelPreview({
   collapse,
   expand,
   dismiss,
-  art = base + "cover.webp",
+  art = base + "afterglow.svg",
 }: PanelProps) {
   const compact = view.endsWith("Compact");
   const immersive = view.startsWith("Immersive");
