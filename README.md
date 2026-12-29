@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://ankitjigs.github.io/lyrical-website/"><img src="public/icon.png" width="88" height="88" alt="Lyrical" /></a>
+  <a href="https://ankitjigs.github.io/lyrical-website/"><img src="docs/images/lyrical-banner.webp" width="100%" alt="Lyrical for YouTube. Every word. In sync. The Classic panel follows English lyrics against a purple twilight sky." /></a>
 </p>
 
 <h1 align="center">Lyrical for YouTube</h1>
@@ -16,7 +16,7 @@
 
 Lyrical is an independent personal project in development. This repository contains the **public preview website**. The [browser extension](https://github.com/Ankitjigs/Lyrical) is private. There’s no public download or browser store listing.
 
-The demo uses *Afterglow*, a fictional track with original sample lyrics. It runs silently on a 36-second timeline. Source labels and vocal controls illustrate the interface. The demo does not retrieve songs, fetch lyrics from providers or process audio.
+Select **Play demo** to follow *Afterglow*, a fictional track with original English lyrics. The silent 36-second preview shares playback across the panel, karaoke and theme sections. Source labels and vocal controls illustrate the interface. The demo does not retrieve songs, fetch lyrics from providers or process audio.
 
 ## Explore Lyrical
 
@@ -27,8 +27,8 @@ The demo uses *Afterglow*, a fictional track with original sample lyrics. It run
 
 **Classic** keeps the controls visible. **Immersive** reveals them when you hover over the track header or focus it with the keyboard. Try either layout in the sidebar or floating over the video.
 
-- **Replay a line.** Press play in the [silent demo](https://ankitjigs.github.io/lyrical-website/), then click a lyric to jump to that moment. Switch between word and line timing to see how the highlight changes.
-- **Read along in another language.** The demo starts with English lyrics. Turn on Romanization and Translation together to see the Japanese original, its pronunciation in Latin letters and the English meaning.
+- **Replay a line.** Click a lyric in the panel to jump to that moment. Switch between word and line timing to see how the highlight changes.
+- **Read along in another language.** Choose a language in the [language preview](https://ankitjigs.github.io/lyrical-website/#languages). In the panel, turn on Romanization and Translation together to see the Japanese original, its pronunciation in Latin letters and the English meaning.
 - **Try karaoke.** In the [showcase](https://ankitjigs.github.io/lyrical-website/#showcase), compare the Classic, Subtitle card and Glass card overlays. Adjust the size, position and motion of the words.
 - **Make a palette.** Pick a preset or choose artwork from your device. The [theme playground](https://ankitjigs.github.io/lyrical-website/#themes) samples colors locally and lets you save a JSON theme.
 
@@ -67,6 +67,8 @@ GitHub Actions checks pull requests and deploys successful builds of `main` to G
 
 ## License and credits
 
-Copyright © 2026 Lyrical contributors. The website code is available under the [GNU General Public License, version 3 only](LICENSE), without warranty to the extent permitted by law. See the [dependency notices](public/third-party-notices.txt) and the licenses for [Inter](public/inter-license.txt), [Plus Jakarta Sans](public/jakarta-license.txt), [shadcn/ui](public/shadcn-license.txt) and [Octicons](public/octicons-license.txt).
+The banner uses the site’s twilight artwork, generated with OpenAI’s image tool. The *Afterglow* cover is an [original SVG](public/afterglow.svg). Inter is used for the interface, Instrument Serif italic for headline accents and Plus Jakarta Sans for the outlined Lyrical wordmark.
+
+Copyright © 2026 Lyrical contributors. The website code is available under the [GNU General Public License, version 3 only](LICENSE), without warranty to the extent permitted by law. See the [dependency notices](public/third-party-notices.txt) and the licenses for [Inter](public/inter-license.txt), [Instrument Serif](public/serif-license.txt), [Plus Jakarta Sans](public/jakarta-license.txt), [shadcn/ui](public/shadcn-license.txt) and [Octicons](public/octicons-license.txt).
 
 Lyrical is independent of YouTube, Google and the lyrics services shown in the preview. Their names and marks identify the services depicted and do not imply sponsorship or endorsement. The code license does not grant permission to use third-party trademarks, access a service or redistribute someone else’s lyrics, captions or artwork.

@@ -21,6 +21,8 @@ const home = Astro.url.pathname === base
   <meta property="og:type" content="website" />
   <link rel="icon" href={base + "icon.png"} />
   <link rel="preload" href={base + "inter.woff2"} as="font" type="font/woff2" crossorigin />
+  {home && <link rel="preload" href={base + "serif.woff2"} as="font" type="font/woff2" crossorigin />}
+  {home && <link rel="preload" href={base + "sky.webp"} as="image" />}
   <title>{title}</title>
 </head>
 <body id="top">

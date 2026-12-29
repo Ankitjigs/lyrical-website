@@ -6,6 +6,13 @@
   font-weight: 100 900;
   font-display: swap;
 }
+@font-face {
+  font-family: "Instrument Serif";
+  src: url(/serif.woff2) format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
 @theme inline {
   --color-primary: #c9a7ff;
   --color-background: #101018;
@@ -22,6 +29,7 @@
   --dim: #b6b4c3;
   --rule: #ffffff20;
   --violet: #ceb5ff;
+  --lilac: linear-gradient(110deg, #c2afff 5%, #e4b9ff 53%, #ffa7d0 98%);
   --page: #08080e;
 }
 html {
@@ -175,10 +183,10 @@ header.open #menu svg:first-child {
   color: #111118;
 }
 .primary {
-  background: #ffb398;
+  background: var(--lilac);
   color: #170c23;
   box-shadow:
-    0 0 34px #fc926c19,
+    0 5px 26px #b581ff24,
     inset 0 1px #ffffff80;
 }
 .primary:hover {
@@ -239,8 +247,27 @@ h3 {
 }
 h1 em,
 h2 em {
-  font-style: normal;
-  color: #ffb998;
+  font:
+    italic 400 1.15em/1 "Instrument Serif",
+    serif;
+  letter-spacing: -0.02em;
+  word-spacing: 0.015em;
+  color: var(--violet);
+}
+@supports (background-clip: text) {
+  h1 em,
+  h2 em {
+    background: var(--lilac);
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.07em;
+  }
+}
+@media (forced-colors: active) {
+  h1 em,
+  h2 em {
+    color: CanvasText;
+  }
 }
 p {
   color: var(--dim);
@@ -248,6 +275,14 @@ p {
 }
 .section {
   padding-block: clamp(82px, 9vw, 145px);
+}
+@media (min-width: 861px) and (max-height: 810px) {
+  nav {
+    height: 72px;
+  }
+  .section {
+    padding-block: 64px;
+  }
 }
 .section-title {
   text-align: center;
@@ -288,8 +323,7 @@ p {
 }
 #install {
   background:
-    radial-gradient(ellipse at 52% 100%, #55295466, transparent 65%),
-    linear-gradient(115deg, #101025, #191222 75%, #101020);
+    radial-gradient(ellipse at 52% 100%, #47276e66, transparent 68%), #100e1a;
   border-block: 1px solid #ffffff0d;
 }
 #install {

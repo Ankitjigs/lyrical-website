@@ -86,8 +86,8 @@
   inset: -10%;
   z-index: -1;
   background:
-    radial-gradient(ellipse at 35% 15%, #583541, transparent 66%),
-    linear-gradient(135deg, #291e2b, #0c0c13);
+    radial-gradient(ellipse at 35% 15%, #44336a, transparent 66%),
+    linear-gradient(135deg, #201832, #0c0c13);
 }
 .tour-zoom {
   display: grid;

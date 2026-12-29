@@ -25,19 +25,19 @@ test("demo stays silent and guide lines have matching translations", () => {
   assert.equal(readings.length, lyrics.length);
   assert.equal(languages.length, 4);
 });
-test("the preview opens in English and uses the site's Inter font", () => {
+test("the English preview preloads Inter, Instrument Serif and the twilight background", () => {
   const html = readFileSync("dist/index.html", "utf8");
   assert.equal(languages[0][0], "English");
   assert.equal(languages[0][2], lyrics[4]);
   assert.match(html, /inter\.woff2/);
+  assert.match(html, /serif\.woff2/);
+  assert.match(html, /sky\.webp/);
+  assert.match(html, /<em>In sync\.<\/em>/);
   assert.doesNotMatch(
     html,
     /[\p{Script=Devanagari}\p{Script=Hiragana}\p{Script=Han}\p{Script=Hangul}]/u,
   );
-  assert.doesNotMatch(
-    html,
-    /sky\.webp|cover\.webp|jakarta\.woff2|serif\.woff2/,
-  );
+  assert.doesNotMatch(html, /cover\.webp|jakarta\.woff2/);
 });
 test("the product tour ships all panel sizes, popup tabs and their dialogs", () => {
   const screens = Object.values(tour).flat();

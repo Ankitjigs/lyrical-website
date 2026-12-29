@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import {
+  ArrowUpRight,
   ChevronDown,
   Languages,
   Pause,
@@ -19,7 +20,6 @@ import {
   ImagePlus,
   RotateCcw,
 } from "lucide-react";
-import { GitHubIcon } from "./GitHubIcon";
 import { motion, MotionConfig } from "motion/react";
 import { Popover, ToggleGroup } from "radix-ui";
 import { Switch } from "@/components/ui/switch";
@@ -34,7 +34,7 @@ import {
   timeLabel,
   type Theme,
 } from "@/lib/track";
-import { github, base } from "@/lib/config";
+import { base } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import "../styles/experience.css";
 import {
@@ -309,7 +309,7 @@ function Player({
         </Popover.Root>
       </div>
       <div className="demo-label">
-        Silent demo · Sample lyrics and sources
+        Sample lyrics and sources
         {options.karaoke && <a href="#showcase">See video overlay ↓</a>}
       </div>
     </div>
@@ -476,8 +476,8 @@ function Stage({
           Find your <em>stage.</em>
         </h2>
         <p>
-          Switch layouts and try each animation. Press play to see the words
-          light up in this silent preview.
+          Choose where the lyrics appear, then press play to see the words light
+          up.
         </p>
         <Choices
           label="Panel layout"
@@ -512,6 +512,7 @@ function Stage({
                   value={position}
                   onChange={(e) => setPosition(Number(e.target.value))}
                 />
+                <output>{position}%</output>
               </label>
             </>
           ) : (
@@ -849,25 +850,7 @@ export default function Experience() {
         }
       >
         <section className="hero">
-          <div className="vinyl" aria-hidden="true">
-            <div className="record-label">
-              <svg viewBox="0 0 200 200">
-                <defs>
-                  <path
-                    id="label-ring"
-                    d="M100 100m-82 0a82 82 0 1 1 164 0a82 82 0 1 1 -164 0"
-                  />
-                </defs>
-                <text>
-                  <textPath href="#label-ring" textLength="510">
-                    LYRICAL ORIGINALS • AFTERGLOW • SIDE A • 33 ⅓ RPM •{" "}
-                  </textPath>
-                </text>
-              </svg>
-              <b>Afterglow</b>
-              <span>LYR — 001</span>
-            </div>
-          </div>
+          <div className="twilight" aria-hidden="true" />
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <div className="badge">
@@ -888,21 +871,38 @@ export default function Experience() {
                 <em>In sync.</em>
               </h1>
               <p>
-                Read lyrics beside your YouTube video, click a line to replay it
-                or sing along in karaoke mode.
+                Follow lyrics beside your YouTube video. Click a line to replay
+                it, or sing along in karaoke mode.
               </p>
               <div className="actions">
-                <a className="button primary" href="#tour">
-                  <Play size={17} fill="currentColor" />
-                  Take the tour
-                </a>
-                <a className="button outline" href={github}>
-                  <GitHubIcon size={19} />
-                  Private GitHub repo
+                <button
+                  className="button primary"
+                  type="button"
+                  onClick={() => {
+                    track.toggle();
+                    if (
+                      !track.playing &&
+                      window.matchMedia("(max-width: 860px)").matches
+                    ) {
+                      track.root.current
+                        ?.querySelector(".player")
+                        ?.scrollIntoView({ block: "center" });
+                    }
+                  }}
+                >
+                  {track.playing ? (
+                    <Pause size={16} fill="currentColor" />
+                  ) : (
+                    <Play size={16} fill="currentColor" />
+                  )}
+                  {track.playing ? "Pause demo" : "Play demo"}
+                </button>
+                <a className="button outline" href="#tour">
+                  Take the tour <ArrowUpRight size={17} />
                 </a>
               </div>
               <div className="beneath">
-                Coming soon <i /> Personal project in development
+                Silent preview <i /> No installation needed
               </div>
             </div>
             <Player
