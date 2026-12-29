@@ -120,11 +120,6 @@ function useTrack(trim: number) {
     const { phase } = lyricPosition(next, offset);
     root.current.style.setProperty("--phase", String(phase));
     root.current.style.setProperty("--progress", (next / duration) * 100 + "%");
-    root.current
-      .querySelectorAll<HTMLInputElement>(".demo-progress")
-      .forEach((input) => {
-        input.value = String(next);
-      });
   }
   useEffect(() => {
     renderFrame(frameTime.current);

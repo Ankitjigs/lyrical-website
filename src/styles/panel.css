@@ -242,39 +242,19 @@
 }
 .demo-progress {
   width: 100%;
-  height: 13px;
-  appearance: none;
-  background: transparent;
-  margin-bottom: -4px;
+  height: 2.5px;
+  margin-top: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 12%);
+  overflow: hidden;
 }
-.demo-progress::-webkit-slider-runnable-track {
-  background: linear-gradient(
-    to right,
-    var(--accent) var(--progress),
-    #fff2 var(--progress)
-  );
-  height: 3px;
-  border-radius: 3px;
-}
-.demo-progress::-webkit-slider-thumb {
-  appearance: none;
-  width: 9px;
-  height: 9px;
-  margin-top: -3px;
-  border-radius: 50%;
-  background: white;
-  opacity: 0;
-}
-.demo-progress:is(:hover, :focus-visible)::-webkit-slider-thumb {
-  opacity: 1;
-}
-.demo-progress::-moz-range-track {
-  background: #fff2;
-  height: 3px;
-}
-.demo-progress::-moz-range-progress {
+.demo-progress::before {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: inherit;
   background: var(--accent);
-  height: 3px;
+  transform: translateX(calc(var(--progress) - 100%));
 }
 .regular:not(.immersive) .demo-song {
   flex-direction: column;
@@ -612,7 +592,7 @@
   color: #ffffffba;
 }
 .companion .demo-progress {
-  height: 10px;
+  margin-top: 5px;
 }
 .companion button {
   width: 23px;
@@ -665,8 +645,7 @@
   color: white;
 }
 
-/* Phase is derived from the shared preview clock, so pausing and
-   dragging the timeline hold each animation at the same instant. */
+/* Playback and lyric clicks use the same preview clock. */
 .timed-word {
   --p: clamp(0, (var(--phase) - var(--from)) / var(--span), 1);
   --delay: calc(-1s * var(--p));

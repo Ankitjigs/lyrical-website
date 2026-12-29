@@ -449,16 +449,13 @@ export function PanelPreview({
       <div className="song-details">
         <b>Afterglow</b>
         <span>Lyrical Originals</span>
-        <input
+        <div
           className="demo-progress"
-          aria-label="Seek demo"
-          type="range"
-          min="0"
-          max={duration}
-          step=".01"
-          defaultValue={time}
+          role="progressbar"
+          aria-label="Playback progress"
+          aria-valuemax={duration}
+          aria-valuenow={time}
           aria-valuetext={timeLabel(time)}
-          onChange={(e) => seek(e.target.valueAsNumber)}
         />
       </div>
       {immersive && (

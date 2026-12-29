@@ -84,6 +84,15 @@ test("theme exports include every editable color", () => {
     for (const [, color] of colors) assert.match(color, /^#[a-f0-9]{6}$/i);
   }
 });
+test("panel progress is display-only like the extension", () => {
+  const html = readFileSync("dist/index.html", "utf8");
+  const bars = html.match(/<[^>]+class="demo-progress"[^>]*>/g) ?? [];
+  assert.ok(bars.length >= 2);
+  for (const bar of bars) {
+    assert.match(bar, /^<div .*role="progressbar"/);
+    assert.doesNotMatch(bar, /tabindex|type="range"/i);
+  }
+});
 test("the preview ships no extension or source packages", () => {
   for (const folder of ["public", "dist"]) {
     for (const file of readdirSync(folder, { recursive: true })) {
