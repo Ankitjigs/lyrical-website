@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://ankitjigs.github.io/lyrical-website/"><img src="docs/images/lyrical-banner.webp" width="100%" alt="Lyrical for YouTube. Every word. In sync. The Classic panel follows English lyrics against a purple twilight sky." /></a>
+  <a href="https://ankitjigs.github.io/lyrical-website/"><img src="docs/images/lyrical-banner.webp" width="100%" alt="Lyrical for YouTube. Every word. In sync. The Classic lyrics panel beside a purple sunset and a waveform reflected on a lake." /></a>
 </p>
 
 <h1 align="center">Lyrical for YouTube</h1>
@@ -67,7 +67,7 @@ GitHub Actions checks pull requests and deploys successful builds of `main` to G
 
 ## License and credits
 
-The banner uses the site’s twilight artwork, generated with OpenAI’s image tool. The *Afterglow* cover is an [original SVG](public/afterglow.svg). Inter is used for the interface, Instrument Serif italic for headline accents and Plus Jakarta Sans for the outlined Lyrical wordmark.
+The banner and sharing preview use the site’s [twilight artwork](public/sky.webp). The landscape and decorative waveform were drawn in code to match the [original *Afterglow* cover](public/afterglow.svg). Inter is used for the interface, Instrument Serif italic for headline accents and Plus Jakarta Sans for the outlined Lyrical wordmark.
 
 Copyright © 2026 Lyrical contributors. The website code is available under the [GNU General Public License, version 3 only](LICENSE), without warranty to the extent permitted by law. See the [dependency notices](public/third-party-notices.txt) and the licenses for [Inter](public/inter-license.txt), [Instrument Serif](public/serif-license.txt), [Plus Jakarta Sans](public/jakarta-license.txt), [shadcn/ui](public/shadcn-license.txt) and [Octicons](public/octicons-license.txt).
 

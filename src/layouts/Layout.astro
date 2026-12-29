@@ -8,6 +8,7 @@ const { title:pageTitle, frontmatter, description:pageDescription } = Astro.prop
 const { title="Lyrical — Synced lyrics for YouTube", description="Follow every word on YouTube with live lyrics, translations and karaoke. Explore the interactive preview of Lyrical for YouTube." } = { title: pageTitle ?? frontmatter?.title, description: pageDescription ?? frontmatter?.description }
 const links = ["Showcase", "Themes", "Tour", "Features", "FAQ"]
 const home = Astro.url.pathname === base
+const website = "https://github.com/Ankitjigs/lyrical-website"
 ---
 <!doctype html>
 <html lang="en">
@@ -19,6 +20,9 @@ const home = Astro.url.pathname === base
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content={new URL(base + "lyrical-preview.jpg", Astro.site)} />
+  <meta property="og:image:alt" content="Lyrical’s synced lyrics panel against a purple sunset and a waveform reflected on a lake." />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href={base + "icon.png"} />
   <link rel="preload" href={base + "inter.woff2"} as="font" type="font/woff2" crossorigin />
   {home && <link rel="preload" href={base + "serif.woff2"} as="font" type="font/woff2" crossorigin />}
@@ -32,8 +36,8 @@ const home = Astro.url.pathname === base
       <a class="brand" href={home ? "#top" : base} aria-label="Lyrical home"><img src={base + "icon.png"} width="36" height="36" alt=""/><LyricalWordmark /></a>
       <div id="navigation">
         {links.map(link => <a href={base + "#" + link.toLowerCase()}>{link}</a>)}
-        <a href={base + "changelog/"}>Changelog</a>
-        <a class="mobilegit" href={github}>GitHub <ArrowUpRight size={15}/></a>
+        <a href={base + "changelog/"} aria-current={Astro.url.pathname === base + "changelog/" ? "page" : undefined}>Changelog</a>
+        <a class="mobilegit" href={github}>GitHub (private) <ArrowUpRight size={15}/></a>
       </div>
       <div class="nav-actions">
         <a class="git" href={github} aria-label="Private GitHub repository" title="Private GitHub repository"><GitHubIcon size={21} /></a>
@@ -48,18 +52,35 @@ const home = Astro.url.pathname === base
   <footer>
     <div class="wrap">
       <div class="footer-row">
-        <a href={base} class="brand" aria-label="Lyrical home"><img src={base + "icon.png"} width="32" height="32" alt=""/><LyricalWordmark/></a>
-        <div class="footer-links">
-          <a href={base + "changelog/"}>Changelog</a>
-          <a href={base + "privacy/"}>Privacy</a>
-          <a href={github+"/issues"}>Issues (private)</a>
-          <a href={github}>GitHub <ArrowUpRight size={14}/></a>
+        <div class="footer-intro">
+          <a href={base} class="brand" aria-label="Lyrical home"><img src={base + "icon.png"} width="36" height="36" alt=""/><LyricalWordmark/></a>
+          <p>Synced lyrics, translations and karaoke for YouTube.</p>
         </div>
-        <a href="#top" aria-label="Back to top" class="icon"><ArrowUp size={18}/></a>
+        <div class="footer-links">
+          <h2>Explore</h2>
+          <a href={base + "#showcase"}>Showcase</a>
+          <a href={base + "#themes"}>Themes</a>
+          <a href={base + "#tour"}>Product tour</a>
+          <a href={base + "#features"}>Features</a>
+        </div>
+        <div class="footer-links">
+          <h2>Project</h2>
+          <a href={base + "changelog/"}>Changelog</a>
+          <a href={website}>Website source <ArrowUpRight size={14}/></a>
+          <a href={github}>Extension (private)</a>
+          <a href={github+"/issues"}>Issues (private)</a>
+        </div>
+        <div class="footer-links">
+          <h2>Resources</h2>
+          <a href={base + "#faq"}>FAQ</a>
+          <a href={base + "privacy/"}>Privacy</a>
+          <a href={base + "privacy/#credits"}>Credits</a>
+          <a href={website + "/blob/main/LICENSE"}>GPL-3.0 license <ArrowUpRight size={14}/></a>
+        </div>
       </div>
       <div class="fine">
         <span>© {new Date().getFullYear()} Lyrical · Independent of YouTube and Google.</span>
-        <span><a href="https://github.com/Ankitjigs/lyrical-website">Website source</a> · <a href="https://github.com/Ankitjigs/lyrical-website/blob/main/LICENSE">GPL-3.0</a> · <a href={base + "privacy/#credits"}>Credits</a></span>
+        <a href="#top">Back to top <ArrowUp size={15}/></a>
       </div>
     </div>
   </footer>
@@ -71,9 +92,58 @@ const home = Astro.url.pathname === base
     document.addEventListener("click", e => { if (!menu.contains(e.target as Node)) close() })
     document.addEventListener("keydown", e => { if (e.key === "Escape" && header.classList.contains("open")) {close(); (menu as HTMLElement).focus()} })
     header.addEventListener("focusout", e => {if (!header.contains(e.relatedTarget as Node)) close()})
-    const scroll = () => header.classList.toggle("scrolled", window.scrollY > 25)
+    const navigation = document.getElementById("navigation")!
+    const links = [...navigation.querySelectorAll<HTMLAnchorElement>("a:not(.mobilegit)")]
+    const sections = links.flatMap(link => {
+      const section = document.getElementById(link.hash.slice(1))
+      return section ? [{ link, section }] : []
+    })
+    let current = navigation.querySelector<HTMLAnchorElement>("[aria-current]")
+    let hovered: HTMLAnchorElement | null = null
+
+    function positionLine() {
+      const target = navigation.querySelector<HTMLAnchorElement>("a:focus-visible") ?? hovered ?? current
+      if (target) {
+        navigation.style.setProperty("--line-x", target.offsetLeft + "px")
+        navigation.style.setProperty("--line-width", target.offsetWidth + "px")
+      }
+      navigation.toggleAttribute("data-underline", !!target)
+    }
+    for (const link of links) {
+      link.addEventListener("pointerenter", event => {
+        if (event.pointerType === "touch") return
+        hovered = link
+        positionLine()
+      })
+    }
+    navigation.addEventListener("pointerleave", () => {
+      hovered = null
+      positionLine()
+    })
+    navigation.addEventListener("focusin", positionLine)
+    navigation.addEventListener("focusout", () => requestAnimationFrame(positionLine))
+    new ResizeObserver(positionLine).observe(navigation)
+
+    function scroll() {
+      header.classList.toggle("scrolled", window.scrollY > 25)
+      if (!sections.length) return
+      // Track the section in view even when the URL still points at an earlier click.
+      const marker = Math.max(90, window.innerHeight * 0.28)
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
+      const active = atEnd ? sections.at(-1) : sections.find(({ section }) => {
+        const { top, bottom } = section.getBoundingClientRect()
+        return top <= marker && (bottom > marker || section.id === "faq")
+      })
+      const next = active?.link ?? null
+      if (next === current) return
+      current?.removeAttribute("aria-current")
+      current = next
+      current?.setAttribute("aria-current", "location")
+      positionLine()
+    }
     scroll()
     window.addEventListener("scroll", scroll, {passive:true})
+    window.addEventListener("resize", scroll)
   </script>
 </body>
 </html>

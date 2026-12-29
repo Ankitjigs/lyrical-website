@@ -39,6 +39,12 @@ test("the English preview preloads Inter, Instrument Serif and the twilight back
   );
   assert.doesNotMatch(html, /cover\.webp|jakarta\.woff2/);
 });
+test("the sharing image resolves under the deployed base path", () => {
+  const html = readFileSync("dist/index.html", "utf8");
+  const [, image] = html.match(/property="og:image" content="([^"]+)"/) ?? [];
+  assert.equal(new URL(image).pathname, base + "lyrical-preview.jpg");
+  assert.ok(existsSync("dist/lyrical-preview.jpg"));
+});
 test("the product tour ships all panel sizes, popup tabs and their dialogs", () => {
   const screens = Object.values(tour).flat();
   const ids = new Set(screens.map(([id]) => id));

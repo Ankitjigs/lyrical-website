@@ -16,9 +16,10 @@
   pointer-events: none;
   z-index: -1;
 }
-.twilight {
+.twilight,
+.hero-copy::before {
   background: center / cover no-repeat url(/sky.webp);
-  filter: hue-rotate(var(--hue)) saturate(0.86);
+  filter: hue-rotate(var(--hue)) saturate(1.08);
   transition: filter 1.2s;
 }
 .hero::after {
@@ -493,23 +494,34 @@
   .hero {
     padding: 120px 0 75px;
     min-height: 0;
+    background: linear-gradient(#0a061c, #180d38 28%, var(--page) 59%);
   }
   .hero-grid {
     display: flex;
     flex-direction: column;
     gap: 140px;
   }
-  .twilight {
-    inset: 0 0 auto;
-    height: 780px;
-    background-position: 50% 50%;
-    mask-image: linear-gradient(black 68%, transparent);
-  }
+  .twilight,
   .hero::after {
-    background: linear-gradient(#080717cb, #11072799 29%, transparent 48%);
+    display: none;
   }
   .hero-copy {
+    position: relative;
+    isolation: isolate;
     text-align: center;
+  }
+  /* Anchor the horizon below the controls as the copy wraps. */
+  .hero-copy::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    width: 100vw;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -276px;
+    height: 530px;
+    mask-image: linear-gradient(transparent, black 30%, black 69%, transparent 93%);
   }
   .hero h1 {
     font-size: clamp(60px, 10vw, 82px);
@@ -554,9 +566,6 @@
   }
 }
 @media (max-width: 540px) {
-  .twilight {
-    height: 710px;
-  }
   .hero {
     padding-top: 106px;
   }

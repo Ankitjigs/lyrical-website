@@ -4,8 +4,10 @@
 .player {
   width: 100%;
   max-width: 429px;
+  container-type: inline-size;
   justify-self: end;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: center;
   justify-items: center;
   gap: 18px;
@@ -863,7 +865,7 @@
     height: 780px;
   }
 }
-@media (max-width: 540px) {
+@container (max-width: 390px) {
   .demo-console {
     padding: 7px;
     gap: 2px;
@@ -886,6 +888,8 @@
     width: 32px;
     height: 32px;
   }
+}
+@media (max-width: 540px) {
   .stage-row .choices button {
     padding: 8px;
     font-size: 12px;
@@ -901,7 +905,7 @@
     --original: 17px;
   }
 }
-@media (max-width: 374px) {
+@container (max-width: 318px) {
   .demo-console {
     padding: 5px 4px;
   }
@@ -920,6 +924,8 @@
     width: 28px;
     height: 28px;
   }
+}
+@media (max-width: 374px) {
   .panel-heading {
     padding-inline: 14px;
   }
