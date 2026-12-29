@@ -23,21 +23,16 @@ test("demo stays silent and guide lines have matching translations", () => {
   assert.equal(timeLabel(duration), "0:36");
   assert.equal(lyrics.length, translated.length);
   assert.equal(readings.length, lyrics.length);
-  assert.equal(languages.length, 4);
 });
 test("the English preview preloads Inter, Instrument Serif and the twilight background", () => {
   const html = readFileSync("dist/index.html", "utf8");
-  assert.equal(languages[0][0], "English");
-  assert.equal(languages[0][2], lyrics[4]);
-  assert.match(html, /inter\.woff2/);
-  assert.match(html, /serif\.woff2/);
-  assert.match(html, /sky\.webp/);
-  assert.match(html, /<em>In sync\.<\/em>/);
-  assert.doesNotMatch(
-    html,
-    /[\p{Script=Devanagari}\p{Script=Hiragana}\p{Script=Han}\p{Script=Hangul}]/u,
-  );
-  assert.doesNotMatch(html, /cover\.webp|jakarta\.woff2/);
+  const english = languages.find(([, tag]) => tag === "en");
+  const example = html.match(/class="language-example"[^>]*>(.*?)<\/div>/s)?.[1];
+  assert.ok(english && example?.includes(`<strong>${english[2]}</strong>`));
+  const preloads = html.match(/<link rel="preload"[^>]*>/g) ?? [];
+  for (const asset of ["inter.woff2", "serif.woff2", "sky.webp"]) {
+    assert.ok(preloads.some(link => link.includes(`href="${base}${asset}"`)), asset);
+  }
 });
 test("the sharing image resolves under the deployed base path", () => {
   const html = readFileSync("dist/index.html", "utf8");

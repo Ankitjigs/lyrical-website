@@ -86,13 +86,41 @@ const website = "https://github.com/Ankitjigs/lyrical-website"
   </footer>
   <script>
     const header = document.querySelector("header")!
-    const menu = document.querySelector("#menu")!
-    function close(){ menu.setAttribute("aria-expanded","false"); header.classList.remove("open") }
-    menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(header.classList.toggle("open"))))
-    document.addEventListener("click", e => { if (!menu.contains(e.target as Node)) close() })
-    document.addEventListener("keydown", e => { if (e.key === "Escape" && header.classList.contains("open")) {close(); (menu as HTMLElement).focus()} })
-    header.addEventListener("focusout", e => {if (!header.contains(e.relatedTarget as Node)) close()})
+    const menu = document.querySelector<HTMLButtonElement>("#menu")!
     const navigation = document.getElementById("navigation")!
+    const firstLink = navigation.querySelector("a")!
+    function close(){ menu.setAttribute("aria-expanded","false"); header.classList.remove("open") }
+    menu.addEventListener("click", event => {
+      const open = header.classList.toggle("open")
+      menu.setAttribute("aria-expanded", String(open))
+      if (open) {
+        navigation.scrollTop = 0
+        if (event.detail === 0) firstLink.focus({ preventScroll: true })
+      }
+    })
+    // The mobile toggle follows the links in desktop reading order.
+    menu.addEventListener("keydown", event => {
+      if (event.key === "Tab" && !event.shiftKey && header.classList.contains("open")) {
+        event.preventDefault()
+        firstLink.focus()
+      }
+    })
+    navigation.addEventListener("keydown", event => {
+      if (event.key !== "Tab" || !header.classList.contains("open")) return
+      if (event.shiftKey && event.target === firstLink) {
+        event.preventDefault()
+        menu.focus()
+        close()
+      } else if (!event.shiftKey && event.target === navigation.lastElementChild) {
+        // Let the browser advance from the toggle into the page.
+        menu.focus()
+        close()
+      }
+    })
+    document.addEventListener("click", e => { if (!menu.contains(e.target as Node)) close() })
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && header.classList.contains("open")) {close(); menu.focus()} })
+    header.addEventListener("focusout", e => {if (!header.contains(e.relatedTarget as Node)) close()})
+    matchMedia("(max-width: 860px)").addEventListener("change", close)
     const links = [...navigation.querySelectorAll<HTMLAnchorElement>("a:not(.mobilegit)")]
     const sections = links.flatMap(link => {
       const section = document.getElementById(link.hash.slice(1))
